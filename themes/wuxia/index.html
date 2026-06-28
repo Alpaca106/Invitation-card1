@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư Cáo Tri - Lễ Tốt Nghiệp Phạm Dương</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#222222',          
+                        inkSoft: '#4a4a4a',      
+                        chuSa: '#a62424',        
+                        paper: '#f7f4ed',        
+                        paperVellum: '#ede6d0',  
+                    },
+                    fontFamily: {
+                        thuPhap: ['Charm', 'serif'],
+                        tieuDe: ['Playfair Display', 'serif'],
+                        phoThong: ['Be Vietnam Pro', 'sans-serif'],
+                        hanzi: ['Zhi Mang Xing', 'cursive'],
+                    },
+                    animation: {
+                        'bounce-gentle': 'bounceGentle 2s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-thuPhap bg-paper text-ink selection:bg-chuSa/10 selection:text-chuSa overflow-x-hidden text-[17px]">
+
+    <svg style="width:0; height:0; position:absolute;" aria-hidden="true" focusable="false">
+        <defs>
+            <filter id="ragged-edge" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+        </defs>
+    </svg>
+
+    <div id="welcomeOverlay" class="fixed inset-0 bg-ink z-[100] flex flex-col justify-center items-center p-4 text-center">
+        <div class="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(166,36,36,0.15)_0%,transparent_70%)]"></div>
+        <div class="ink-mist opacity-30"></div>
+        
+        <div class="relative z-10 space-y-8 max-w-lg mx-auto">
+            <div class="flex items-center justify-center mb-2">
+                <div class="w-16 h-[1px] bg-gradient-to-r from-transparent to-paper/30"></div>
+                <div class="mx-4 text-chuSa font-thuPhap text-2xl tracking-[0.2em] opacity-80">THƯ CÁO TRI</div>
+                <div class="w-16 h-[1px] bg-gradient-to-l from-transparent to-paper/30"></div>
+            </div>
+            
+            <h2 class="font-thuPhap text-paperVellum text-4xl md:text-5xl font-bold tracking-wide leading-relaxed">
+                Đại Điển Tốt Nghiệp<br>Phạm Văn Sơn Dương
+            </h2>
+            
+            <p class="text-paper/40 text-sm font-phoThong tracking-[0.2em] uppercase font-light">Khai Phong Diện Kiến • Thưởng Lãm Đại Điển</p>
+            
+            <div class="pt-6">
+                <button id="startBtn" class="giay-cu group relative px-10 py-4 bg-transparent text-ink font-thuPhap text-2xl tracking-widest overflow-hidden transition-all duration-500 hover:text-chuSa">
+                    <span class="relative z-10 flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-scroll text-sm group-hover:rotate-12 transition-transform"></i>
+                        Khai Phong Tín Thư
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <header class="bg-wuxia-hero relative min-h-screen flex flex-col justify-center items-center py-20 px-4 overflow-hidden">
+        <div class="hanzi-watermark hanzi-te">齐</div>
+        <div class="hanzi-watermark hanzi-tinh">静</div>
+        <div class="hanzi-watermark hanzi-xuan">春</div>
+
+        <div class="hanzi-watermark hanzi-kiem">剑</div>
+        <div class="hanzi-watermark hanzi-lai">来</div>
+        
+        <div class="absolute w-[500px] h-[500px] bg-white/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
+
+        <div class="bamboo-card w-full max-w-3xl z-10 my-8">
+            <div class="bamboo-content p-8 md:p-14 flex flex-col items-center justify-center text-center">
+                
+                <p class="font-thuPhap text-chuSa text-3xl md:text-4xl mb-4 font-bold tracking-wide text-shadow-soft">Trân trọng kính mời</p>
+                <div class="soft-divider mb-6"></div>
+                <h1 class="font-thuPhap text-inkSoft tracking-[0.1em] text-xl md:text-2xl mb-3 font-semibold">Tham Dự Đại Điển Tốt Nghiệp</h1>
+                <h2 class="font-thuPhap text-ink text-4xl sm:text-5xl md:text-6xl font-bold my-6 tracking-wide text-shadow-soft whitespace-nowrap">Phạm Văn Sơn Dương</h2>
+                
+                <div class="flex items-center justify-center gap-4 my-6 opacity-40">
+                    <div class="h-[1px] w-8 bg-gradient-to-r from-transparent to-ink"></div>
+                    <i class="fa-solid fa-yin-yang text-sm rotate-slow"></i>
+                    <div class="h-[1px] w-8 bg-gradient-to-l from-transparent to-ink"></div>
+                </div>
+
+                <p class="font-thuPhap text-inkSoft text-xl md:text-2xl font-medium tracking-wide">
+                    <span class="text-chuSa font-bold italic">Đại học Công nghệ - ĐHQGHN</span>
+                </p>
+            </div>
+        </div>
+        
+        <a href="#details" class="absolute bottom-8 text-paper/70 hover:text-white transition-all duration-500 flex flex-col items-center group z-10">
+            <span class="font-phoThong text-[10px] tracking-[0.3em] uppercase mb-1 font-bold group-hover:tracking-[0.4em] transition-all">Cuộn xem thư</span>
+            <i class="fa-solid fa-chevron-down text-xs animate-bounce-gentle"></i>
+        </a>
+    </header>
+
+    <section class="bg-tu-bach py-24 px-4 border-y border-ink/5 relative overflow-hidden">
+        <div class="ink-mist opacity-30"></div>
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
+            
+            <div class="reveal-left order-2 lg:order-1 relative p-3">
+                <div class="giay-cu p-2 shadow-[0_15px_30px_rgba(0,0,0,0.08)] relative group">
+                    <img src="image/822528499dd35ea91887f0f15971dd22.jpg" alt="Chân dung Phạm Dương" class="tranh-cuon w-full h-[480px] object-cover filter contrast-[1.02] sepia-[0.08] transition-all duration-700 group-hover:scale-105">
+                    <div class="absolute bottom-6 right-6 font-hanzi text-ink/10 text-8xl pointer-events-none select-none">阳</div>
+                </div>
+            </div>
+            
+            <div class="reveal-right order-1 lg:order-2 space-y-6" data-delay="300">
+                <div class="space-y-2">
+                    <div class="text-chuSa font-thuPhap text-2xl tracking-widest font-medium">Lời Tự Bạch</div>
+                    <h3 class="font-thuPhap text-4xl md:text-5xl font-bold tracking-wide text-ink">Những Năm Đèn Sách</h3>
+                </div>
+                <div class="w-16 h-[2px] bg-chuSa/60"></div>
+                <div class="font-thuPhap text-xl md:text-2xl text-inkSoft leading-relaxed space-y-4 font-medium tracking-wide">
+                    <p>"Thấm thoắt thoi đưa, niên niên nghiền ngẫm con chữ nơi học thục UET đã đi đến hồi kết. Đoạn đường đã qua không chỉ có những dòng code khô khan hay những lý thuyết phức tạp, mà còn là hành trình tôi tìm kiếm bản ngã, rèn luyện ý chí và tích lũy tri thức."</p>
+                    <p>"Buổi lễ tốt nghiệp này đánh dấu sự khép lại của một kỳ văn sinh đầy hoài bão, đồng thời mở ra một chương mới trên con đường viễn du cầu đạo, dấn thân vào thế gian rộng lớn ngoài kia."</p>
+                    <p class="text-ink font-bold text-right pt-2 text-2xl">— Phạm Văn Sơn Dương —</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="details" class="bg-detail py-24 px-4 bg-paper relative overflow-hidden">
+        <div class="ink-mist opacity-40"></div>
+        <div class="max-w-4xl mx-auto relative z-10 text-center space-y-16">
+            
+            <div class="space-y-3 reveal-scale">
+                <div class="text-chuSa font-thuPhap text-2xl tracking-widest">THỜI KHẮC DIỄN RA</div>
+                <h2 class="font-thuPhap text-4xl md:text-6xl font-bold tracking-wide">Đại Điển Thiết Lập</h2>
+                <div class="flex items-center justify-center gap-2 pt-2">
+                    <div class="w-8 h-[1px] bg-ink/20"></div>
+                    <i class="fa-solid fa-leaf text-[10px] text-ink/30"></i>
+                    <div class="w-8 h-[1px] bg-ink/20"></div>
+                </div>
+            </div>
+
+            <div id="countdown" class="reveal-scale grid grid-cols-4 gap-3 md:gap-6 max-w-2xl mx-auto" data-delay="150">
+                <div class="the-tre-mini flex flex-col items-center p-4 md:p-6 justify-center">
+                    <span id="days" class="font-thuPhap text-4xl md:text-6xl font-bold text-chuSa text-shadow-soft">00</span>
+                    <span class="font-thuPhap text-lg tracking-widest text-ink mt-1 font-bold">Ngày</span>
+                </div>
+                <div class="the-tre-mini flex flex-col items-center p-4 md:p-6 justify-center">
+                    <span id="hours" class="font-thuPhap text-4xl md:text-6xl font-bold text-ink text-shadow-soft">00</span>
+                    <span class="font-thuPhap text-lg tracking-widest text-ink mt-1 font-bold">Giờ Tỵ</span>
+                </div>
+                <div class="the-tre-mini flex flex-col items-center p-4 md:p-6 justify-center">
+                    <span id="minutes" class="font-thuPhap text-4xl md:text-6xl font-bold text-ink text-shadow-soft">00</span>
+                    <span class="font-thuPhap text-lg tracking-widest text-ink mt-1 font-bold">Khắc</span>
+                </div>
+                <div class="the-tre-mini flex flex-col items-center p-4 md:p-6 justify-center">
+                    <span id="seconds" class="font-thuPhap text-4xl md:text-6xl font-bold text-chuSa animate-pulse text-shadow-soft">00</span>
+                    <span class="font-thuPhap text-lg tracking-widest text-ink mt-1 font-bold">Sát Na</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch text-left">
+                <div class="reveal-left giay-cu p-8 flex flex-col justify-between space-y-8">
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 relative z-10">
+                            <div class="w-12 h-12 rounded-full border border-chuSa/30 flex items-center justify-center text-chuSa text-lg shrink-0">
+                                <i class="fa-regular fa-calendar-days"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-thuPhap text-2xl font-bold mb-1">Thời Gian Khai Hội</h4>
+                                <p class="text-xl text-inkSoft leading-relaxed font-medium">10:00 Sáng • Chủ Nhật</p>
+                                <p class="text-lg text-chuSa font-thuPhap font-bold mt-1">Ngày 05 tháng 07 năm 2026</p>
+                            </div>
+                        </div>
+                        
+                        <div class="w-full h-[1px] bg-ink/10 relative z-10"></div>
+                        
+                        <div class="flex items-start gap-4 relative z-10">
+                            <div class="w-12 h-12 rounded-full border border-chuSa/30 flex items-center justify-center text-chuSa text-lg shrink-0">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-thuPhap text-2xl font-bold mb-1">Địa Điểm Toạ Lạc</h4>
+                                <p class="text-xl text-inkSoft font-medium">Hội trường chính Nguyễn Văn Đạo</p>
+                                <p class="text-lg text-chuSa mt-1">ĐHQGHN - 144 Xuân Thủy, Cầu Giấy, HN.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal-right giay-cu p-3 min-h-[300px] overflow-hidden group" data-delay="200">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.863855881451!2d105.7801736760599!3d21.03813278061404!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab354920c233%3A0x5d0313a3bfdc4f37!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBDw7RuZyBuZ2jhu4cgLSDEkEhRR0hO!5e0!3m2!1svi!2s!4v1718000000000!5m2!1svi!2s" 
+                        class="tranh-cuon w-full h-full min-h-[280px] filter grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 relative z-10" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rsvp" class="py-24 px-4 bg-gradient-to-b from-paper to-paperVellum/30 border-t border-ink/5 relative overflow-hidden">
+        <div class="ink-mist opacity-30"></div>
+        <div class="max-w-xl mx-auto relative z-10 space-y-12 text-center">
+            
+            <div class="space-y-3 reveal-scale">
+                <div class="text-chuSa font-thuPhap text-2xl tracking-widest">PHI CÁP TRUYỀN TIN</div>
+                <h2 class="font-thuPhap text-4xl md:text-5xl font-bold tracking-wide">Xác Nhận Tham Dự</h2>
+                <p class="font-thuPhap text-xl text-inkSoft tracking-wider mx-auto leading-relaxed">Để tiện bề tiếp đón chu đáo, xin quan khách hoan hỷ điền rõ thông tin bên dưới gửi về cho tệ xá.</p>
+            </div>
+
+            <form id="rsvpForm" class="reveal-scale giay-cu text-left space-y-6 p-8 md:p-10" data-delay="200">
+                <div class="relative z-10 space-y-2">
+                    <label class="block font-thuPhap text-xl font-bold text-ink" for="inputName">Danh Tính / Quý Danh</label>
+                    <input type="text" id="inputName" required class="w-full bg-transparent border-b-2 border-ink/20 px-2 py-2 font-thuPhap text-xl focus:outline-none focus:border-chuSa transition-all" placeholder="Nhập họ tên của quan khách...">
+                </div>
+
+                <div class="relative z-10 space-y-2">
+                    <label class="block font-thuPhap text-xl font-bold text-ink" for="selectRelation">Môn Phái</label>
+                    <select id="selectRelation" class="w-full bg-transparent border-b-2 border-ink/20 px-2 py-2 font-thuPhap text-xl focus:outline-none focus:border-chuSa transition-all appearance-none cursor-pointer">
+                        <option value="Bạn Đại Học">Đồng môn</option>
+                        <option value="Bạn Cấp 3">Tri kỷ</option>
+                        <option value="Gia Đình">Gia tộc tông thân</option>
+                        <option value="Khác">Đồng đạo</option>
+                    </select>
+                </div>
+
+                <div class="relative z-10 space-y-3">
+                    <label class="block font-thuPhap text-xl font-bold text-ink">Khả Năng Hiện Diện</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label class="flex items-center justify-center gap-3 p-2 border border-ink/30 cursor-pointer hover:bg-ink/5 transition-all group tranh-cuon">
+                            <input type="radio" name="attendance" value="Có, tham dự" checked class="accent-chuSa">
+                            <span class="font-thuPhap text-lg text-ink font-bold">Sẽ đến chung vui</span>
+                        </label>
+                        <label class="flex items-center justify-center gap-3 p-2 border border-ink/30 cursor-pointer hover:bg-ink/5 transition-all group tranh-cuon">
+                            <input type="radio" name="attendance" value="Không, không tham dự" class="accent-chuSa">
+                            <span class="font-thuPhap text-lg text-ink font-bold">Từ tạ (Tiếc nuối)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="relative z-10 space-y-2">
+                    <label class="block font-thuPhap text-xl font-bold text-ink" for="txtMessage">Lời Chúc / Thư Gửi Lại</label>
+                    <textarea id="txtMessage" rows="3" class="w-full bg-transparent border-b-2 border-ink/20 px-2 py-2 font-thuPhap text-xl focus:outline-none focus:border-chuSa transition-all resize-none" placeholder="Lưu lại bút tích của bạn tại đây..."></textarea>
+                </div>
+
+                <div class="relative z-10 pt-4">
+                    <button type="submit" class="w-full relative py-3 bg-chuSa text-white font-thuPhap text-2xl tracking-widest shadow-md hover:bg-[#911f1f] transition-all duration-300 flex items-center justify-center tranh-cuon">
+                        <i class="fa-solid fa-paper-plane text-sm mr-2"></i>
+                        Phóng Tin Truyền Thư
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-ink py-16 px-4 text-center relative overflow-hidden">
+        <div class="ink-mist opacity-10"></div>
+        <div class="max-w-md mx-auto flex flex-col items-center relative z-10 text-paper/80">
+            <div class="font-thuPhap text-3xl text-paperVellum tracking-wide mb-3">Mãn Tái Nhi Quy</div>
+            <p class="font-phoThong text-xs font-light tracking-[0.2em] text-paper/40">HÀNH TRÌNH RỰC RỠ KHÉP LẠI VÀ MỞ RA</p>
+            <div class="w-8 h-[1px] bg-paper/20 my-5"></div>
+            <p class="font-phoThong text-[9px] tracking-[0.3em] uppercase text-paper/30">© 2026 Phu tử.</p>
+        </div>
+    </footer>
+
+    <audio id="bgMusic" loop>
+        <source src="../../audio/giua-dat-troi.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="fixed bottom-6 right-6 z-50 flex items-center justify-center">
+        <div class="pulse-aura"></div>
+        <button id="musicToggle" class="w-12 h-12 rounded-full bg-white/90 text-ink shadow-[0_10px_25px_rgba(0,0,0,0.1)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.15)] flex items-center justify-center transition-all duration-500 border border-ink/5 backdrop-blur-sm z-10 group hover:scale-110">
+            <i id="musicIcon" class="fa-solid fa-music text-xs group-hover:text-chuSa transition-colors"></i>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+/* ==========================================
+   CSS HỆ "VÔ TRI & KEO LỲ" - HỒNG ĐA SẮC ĐỘ
+   ========================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    /* Nền màu hồng thay đổi sắc độ theo thời gian rực rỡ ngọt ngào */
+    background: linear-gradient(45deg, #ff9a9e, #fecfef, #ffb6c1, #ff69b4, #ffc0cb, #ff1493, #ff9a9e);
+    background-size: 400% 400%;
+    animation: danceGradient 12s ease-in-out infinite;
+}
+
+.welcome-bg {
+    background: linear-gradient(135deg, #ff69b4, #ffb6c1, #fecfef, #ff9a9e);
+    background-size: 300% 300%;
+    animation: danceGradient 6s ease-in-out infinite;
+}
+
+@keyframes danceGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Chữ nhấp nháy làm mù mắt */
+.blink-text {
+    animation: blinker 0.8s steps(2, start) infinite;
+}
+@keyframes blinker {
+    to { visibility: hidden; }
+}
+
+/* Khung kính cường lực */
+.glass-box {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border: 4px dashed #ff007f;
+    box-shadow: 12px 12px 0px rgba(0,0,0,0.9);
+}
+
+/* ==========================================
+   ANIMATION MEME TRÔI NỔI THEO YÊU CẦU
+   ========================================== */
+.trung-bac-thao {
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    border-radius: 24px; /* Bo góc bánh cuốn hơn */
+    border: 4px solid #ff007f;
+    object-fit: cover;
+    z-index: 40;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s;
+    box-shadow: 6px 6px 0px #000;
+    background-color: #fff;
+}
+
+/* Khi trỏ chuột vào thì phóng to xoay tròn cực nghệ */
+.trung-bac-thao:hover {
+    transform: scale(1.4) rotate(15deg) !important;
+    border-color: #ffea00;
+    z-index: 999;
+    animation-play-state: paused !important;
+}
+
+/* Tạo các quỹ đạo trôi nổi bồng bềnh khác nhau */
+@keyframes float1 { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-35px) rotate(5deg); } }
+@keyframes float2 { 0%, 100% { transform: translateY(0) rotate(8deg); } 50% { transform: translateY(40px) rotate(-8deg); } }
+@keyframes float3 { 0%, 100% { transform: translateY(0) translateX(0); } 50% { transform: translateY(-25px) translateX(25px) rotate(12deg); } }
+@keyframes float4 { 0%, 100% { transform: translateY(0) scale(1) rotate(-10deg); } 50% { transform: translateY(-45px) scale(1.05) rotate(10deg); } }
+
+.float-animation-1 { animation: float1 5s ease-in-out infinite; }
+.float-animation-2 { animation: float2 6s ease-in-out infinite; }
+.float-animation-3 { animation: float3 5.5s ease-in-out infinite; }
+.float-animation-4 { animation: float4 6.5s ease-in-out infinite; }
+
+/* Định vị 4 góc màn hình để không che mất content chính */
+.trung-1 { top: 12%; left: 4%; }
+.trung-2 { top: 18%; right: 4%; }
+.trung-3 { bottom: 15%; left: 4%; }
+.trung-4 { bottom: 22%; right: 4%; }
+
+/* Mobile Reponsive tối ưu không bị tràn */
+@media (max-width: 1024px) {
+    .trung-bac-thao { width: 85px; height: 85px; border-width: 3px; border-radius: 16px; }
+    .trung-1 { top: 10%; left: 2%; }
+    .trung-2 { top: 12%; right: 2%; }
+    .trung-3 { bottom: 10%; left: 2%; }
+    .trung-4 { bottom: 14%; right: 2%; }
+}
+
+@media (max-width: 640px) {
+    /* Trên màn hình quá nhỏ thì cho ẩn bớt hoặc thu nhỏ hẳn để tránh che khuất text */
+    .trung-bac-thao { width: 65px; height: 65px; opacity: 0.85; }
+}
+
+/* Hiệu ứng lắc lư avatar */
+.avatar-wobble {
+    animation: wobble 6s ease-in-out infinite;
+}
+@keyframes wobble {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(3deg); }
+}
+
+.animate-bounce-slow {
+    animation: bounce 3s infinite;
+}
+
+.music-spin-slow {
+    animation: spin 3s linear infinite;
+}
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,141 @@
+html {
+    scroll-behavior: smooth;
+}
+
+/* HIỆU ỨNG TEXT GLOW (Chữ phát sáng) */
+.text-glow {
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.6), 0 0 40px rgba(212, 175, 55, 0.3);
+}
+.signature-glow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* BACKGROUNDS */
+.bg-hero {
+    background: linear-gradient(135deg, rgba(11, 60, 93, 0.95) 0%, rgba(0, 86, 145, 0.8) 100%), 
+                url('image/e9943086-4e01-4c4d-a4d4-2f4ce132df26.jpg') no-repeat center 100%;
+    background-size: cover;
+}
+
+.bg-details {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(245, 247, 250, 0.95) 100%), 
+                url('image/484913302_2910441212446698_63776221043316631_n.jpg') no-repeat center center;
+    background-size: 90%;
+    background-attachment: fixed;
+}
+
+.bg-countdown {
+    background: linear-gradient(135deg, rgba(11, 60, 93, 0.95), rgba(0, 86, 145, 0.85)), 
+                url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.bg-post {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.8) 100%), 
+                url('image/41b634e7-ebd3-41ce-bee5-33c06a15defe.jpg') no-repeat center center;
+    background-size: 90% auto;
+}
+
+/* HIỆU ỨNG FLOAT (Bay lơ lửng ngẫu nhiên) */
+.float-anim {
+    animation: floating 8s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes floating {
+    0% { transform: translateY(0px) rotate(0deg) scale(1); }
+    50% { transform: translateY(-30px) rotate(15deg) scale(1.1); }
+    100% { transform: translateY(0px) rotate(0deg) scale(1); }
+}
+
+/* HIỆU ỨNG FADE-IN KHI CUỘN TRANG */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* HIỆU ỨNG TƯƠNG TÁC THẺ (Hover Cards) */
+.hover-card {
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(212, 175, 55, 0.5);
+    box-shadow: 0 25px 50px rgba(11, 60, 93, 0.08), 0 0 20px rgba(212, 175, 55, 0.15);
+}
+.hover-card:hover .icon-box {
+    transform: scale(1.15) rotate(10deg);
+    background-color: rgba(0, 86, 145, 0.1);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+.icon-box {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* TƯƠNG TÁC Ô SỐ ĐẾM NGƯỢC */
+.count-box {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.count-box:hover {
+    transform: scale(1.1) translateY(-5px);
+}
+
+/* HIỆU ỨNG KHUNG ẢNH LỜI NGỎ */
+.img-hover-container:hover .img-zoom {
+    transform: scale(1.04) rotate(-2deg);
+    box-shadow: 0 40px 70px rgba(0, 0, 0, 0.3);
+    border-color: #d4af37;
+}
+.img-hover-container:hover .card-bg-effect {
+    transform: rotate(8deg) scale(1.05);
+    background-color: rgba(212, 175, 55, 0.4);
+}
+.img-zoom, .card-bg-effect {
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* FORM INPUT TỐI ƯU */
+.form-input {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.form-input:focus {
+    outline: none;
+    border-color: #005691;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(0, 86, 145, 0.15);
+}
+
+/* BOUNCE MŨI TÊN CUỘN */
+.bounce {
+    animation: bounce 2.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-15px); }
+    60% { transform: translateY(-7px); }
+}
+
+/* ------------------------------------- */
+/* HIỆU ỨNG NÚT NHẠC (AUDIO PLAYER)      */
+/* ------------------------------------- */
+.music-spin {
+    animation: spinMusic 4s linear infinite;
+    color: #d4af37 !important;
+}
+@keyframes spinMusic { 
+    100% { transform: rotate(360deg); } 
+}
+
+.music-playing #musicRipple {
+    animation: rippleEffect 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes rippleEffect {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.8); opacity: 0; }
+}
